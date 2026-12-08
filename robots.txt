@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://reforzan2.es/sitemap.xml
+Sitemap: https://mariohernandezdev.github.io/fachi/sitemap.xml

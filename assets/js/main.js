@@ -5,8 +5,7 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
   /* QR decorativo del reverso de la tarjeta (se pinta siempre) */
-  const qr = $('.qr');
-  if (qr) {
+  $$('.qr').forEach((qr) => {
     let seed = 7;
     const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
     const finder = (x, y) =>
@@ -17,7 +16,7 @@
       if (!inFinder && rnd() > 0.52) out += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
     }
     qr.innerHTML = out;
-  }
+  });
 
   if (!window.gsap || !window.ScrollTrigger || reduce) {
     root.classList.remove('js');
@@ -95,36 +94,40 @@
     return tl;
   };
 
-  /* ---------- HERO ---------- */
+  /* ---------- HERO: foto de fondo fija y tarjeta 3D flotando ---------- */
   const heroLines = $$('.hero-title .line');
   const heroChars = heroLines.flatMap((l) => chars.get(l));
+  const hcard = $('.hcard');
+  const hfloat = $('.hcard-float');
+  const hshadow = $('.hcard-shadow');
+  const shines = $$('.hcard .shine');
+  gsap.set(hcard, { rotationY: -16, rotationX: 8, rotationZ: -4 });
+  gsap.set(shines, { xPercent: -40 });
 
-  /* imagen de la portada: en PC entra como triángulo desde la esquina; en móvil se asienta con un zoom suave */
-  const isDesk = () => matchMedia('(min-width: 900px)').matches;
-  const mediaIn = () => {
-    const tl = gsap.timeline();
-    if (isDesk()) {
-      tl.fromTo('.hero-tri', { clipPath: 'polygon(100% 0%,100% 0%,100% 100%,100% 100%)' },
-          { clipPath: 'polygon(32.5% 0%,100% 0%,100% 100%,5% 100%)', duration: 1.3, ease: 'expo.out' })
-        .fromTo('.hero-img', { clipPath: 'polygon(100% 0%,100% 0%,100% 100%,100% 100%)' },
-          { clipPath: 'polygon(36% 0%,100% 0%,100% 100%,9% 100%)', duration: 1.4, ease: 'expo.out' }, 0.12)
-        .fromTo('.hero-img img', { scale: 1.3 }, { scale: 1.02, duration: 1.8, ease: 'expo.out' }, 0.12);
-    } else {
-      tl.from('.hero-img', { autoAlpha: 0, duration: 1, ease: 'power2.out' })
-        .from('.hero-img img', { scale: 1.18, yPercent: 6, duration: 1.6, ease: 'expo.out' }, 0);
-    }
-    return tl;
-  };
+  /* vaivén tranquilo: se para cuando la portada no se ve */
+  const idle = gsap.timeline({ paused: true, repeat: -1, yoyo: true, defaults: { duration: 4.2, ease: 'sine.inOut' } });
+  idle.to(hcard, { rotationY: 16, rotationX: -5, rotationZ: 2 }, 0)
+    .to(shines, { xPercent: 40 }, 0)
+    .to(hfloat, { y: -14, duration: 2.1, repeat: 1, yoyo: true }, 0)
+    .to(hshadow, { scaleX: 0.82, opacity: 0.7, duration: 2.1, repeat: 1, yoyo: true }, 0);
 
   const intro = () => {
-    gsap.set(['.hero-title', '.hero-foot', '.hero-media'], { autoAlpha: 1 });
+    gsap.set(['.hero-title', '.hero-foot', '.hcard-wrap'], { autoAlpha: 1 });
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from(heroChars, { yPercent: 118, rotation: 10, duration: 1.4, stagger: 0.028 })
-      .add(mediaIn(), 0.1)
-      .from('.hero-foot > *', { y: 30, autoAlpha: 0, duration: 1, stagger: 0.12 }, '-=1.1')
-      .from(['.brand', '.bar > .btn'], { yPercent: -120, autoAlpha: 0, duration: 1, stagger: 0.08 }, '-=1')
-      .fromTo('.bar-nav a', { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.05 }, '<0.1')
-      .add(logoIn($('.brand-mark .logo'), 0.8), '-=0.9');
+    tl.from('.hero-bg img', { opacity: 0, duration: 1.2, ease: 'power2.out' }, 0)
+      .from(hfloat, { y: -60, opacity: 0, duration: 1.6 }, 0.15)
+      .fromTo(hcard,
+        { rotationY: -200, rotationX: 50, rotationZ: -18 },
+        { rotationY: -16, rotationX: 8, rotationZ: -4, duration: 2.4, ease: 'power4.out' }, 0.15)
+      .from(hshadow, { opacity: 0, scaleX: 0.4, duration: 1.6 }, 0.5)
+      .from(heroChars, { yPercent: 118, rotation: 10, duration: 1.3, stagger: 0.026 }, 0.3)
+      .from('.hero-foot > *', { y: 24, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, '-=1')
+      .from(['.brand', '.bar > .btn'], { yPercent: -120, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.5)
+      .fromTo('.bar-nav a', { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.05 }, 0.6)
+      .add(logoIn($('.brand-mark .logo'), 0.8), 0.6)
+      .call(() => {
+        new IntersectionObserver(([e]) => (e.isIntersecting ? idle.play() : idle.pause())).observe($('.hero'));
+      }, null, 2.4);
   };
 
   const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve();
@@ -133,42 +136,31 @@
     ScrollTrigger.refresh();
   });
 
-  heroLines.forEach((l, i) =>
-    gsap.to(l, {
-      yPercent: -18 - i * 14,
-      ease: 'none',
+  /* en PC: la tarjeta sigue un poco al ratón y sube al hacer scroll. En móvil, nada ligado al scroll */
+  gsap.matchMedia().add('(min-width: 900px)', () => {
+    heroLines.forEach((l, i) =>
+      gsap.to(l, {
+        yPercent: -18 - i * 14, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+      })
+    );
+    gsap.to('.hcard-wrap', {
+      yPercent: -14, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-    })
-  );
-  gsap.matchMedia()
-    .add('(max-width: 899px)', () => {
-      gsap.to('.hero-media', {
-        yPercent: 14, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-      });
-    })
-    .add('(min-width: 900px)', () => {
-      const img = $('.hero-img img');
-      /* al bajar, la foto se acerca un poco y el corte se endereza */
-      gsap.fromTo(img, { scale: 1.02 }, {
-        scale: 1.14, ease: 'none', immediateRender: false,
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-      });
-      gsap.fromTo('.hero-img', { clipPath: 'polygon(36% 0%,100% 0%,100% 100%,9% 100%)' }, {
-        clipPath: 'polygon(24% 0%,100% 0%,100% 100%,15% 100%)', ease: 'none', immediateRender: false,
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-      });
-      if (finePointer) {
-        const ix = gsap.quickTo(img, 'x', { duration: 1.2, ease: 'power3' });
-        const iy = gsap.quickTo(img, 'y', { duration: 1.2, ease: 'power3' });
-        const onMove = (e) => {
-          ix((e.clientX / innerWidth - 0.5) * -10);
-          iy((e.clientY / innerHeight - 0.5) * -7);
-        };
-        $('.hero').addEventListener('pointermove', onMove);
-        return () => $('.hero').removeEventListener('pointermove', onMove);
-      }
     });
+    if (finePointer) {
+      gsap.set(hfloat, { transformPerspective: 1100 });
+      const rx = gsap.quickTo(hfloat, 'rotationX', { duration: 1, ease: 'power3' });
+      const ry = gsap.quickTo(hfloat, 'rotationY', { duration: 1, ease: 'power3' });
+      const onMove = (e) => {
+        ry((e.clientX / innerWidth - 0.5) * 18);
+        rx((e.clientY / innerHeight - 0.5) * -12);
+      };
+      const hero = $('.hero');
+      hero.addEventListener('pointermove', onMove);
+      return () => hero.removeEventListener('pointermove', onMove);
+    }
+  });
 
   /* ---------- IDEA: palabras que se encienden ---------- */
   const ideaWords = splitWords($('[data-words]'));
