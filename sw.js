@@ -1,14 +1,15 @@
 /* reforzan2 · service worker: la web se abre aunque no haya cobertura.
    Al cambiar la web: sube VERSION aquí y el ?v= de main.css y main.js en index.html. */
-const VERSION = 'r2-v4';
+const VERSION = 'r2-v5';
 const CORE = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'assets/css/main.css?v=4',
+  'pepe/',
+  'assets/css/main.css?v=5',
   'assets/js/gsap.min.js',
   'assets/js/ScrollTrigger.min.js',
-  'assets/js/main.js?v=4',
+  'assets/js/main.js?v=5',
   'assets/fonts/aenigma-ldr.ttf',
   'assets/fonts/familjen.woff2',
   'assets/img/favicon.svg',
