@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía del vendedor · Qué ofrecemos</title>
+<style>
+  :root{
+    --bg:#f7f6f2; --card:#ffffff; --ink:#1d1d1f; --muted:#5f6368;
+    --brand:#1f5eff; --brand-soft:#e8eeff; --accent:#ff7a1a; --accent-soft:#fff1e6;
+    --ok:#12a150; --ok-soft:#e6f6ec; --line:#e4e2dc; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+  a{color:var(--brand)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+  nav a:hover{border-color:var(--brand);color:var(--brand)}
+
+  /* HERO */
+  header.hero{padding:56px 0 40px}
+  .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:5px 10px;border-radius:999px}
+  h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:14px 0 14px;letter-spacing:-.02em}
+  .lead{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:720px;margin:0}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+
+  section{padding:36px 0}
+  h2{font-size:clamp(24px,4vw,32px);margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 22px}
+  h3{margin:0 0 6px;font-size:20px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .grid{display:grid;gap:16px}
+  @media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+
+  /* STAR PRODUCT */
+  .star{background:linear-gradient(135deg,#1f5eff 0%,#5b3dff 100%);color:#fff;border:none;padding:30px}
+  .star .tag{background:rgba(255,255,255,.18);color:#fff}
+  .star h2{color:#fff;margin-top:12px}
+  .star p{color:rgba(255,255,255,.9)}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+  @media(min-width:720px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .steps li{background:rgba(255,255,255,.12);border-radius:12px;padding:14px;font-size:15px}
+  .steps li::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--brand);font-weight:800;font-size:14px;margin-bottom:8px}
+  .quote{margin-top:22px;background:#fff;color:var(--ink);border-radius:12px;padding:16px 18px;font-size:16px}
+  .quote b{color:var(--accent)}
+
+  /* SERVICE CARDS */
+  .svc{display:flex;flex-direction:column;gap:10px}
+  .svc .ico{font-size:30px;line-height:1}
+  .svc .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:4px}
+  .svc p{margin:0}
+  .say{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:15px}
+  .for{display:flex;flex-wrap:wrap;gap:6px}
+  .for span{font-size:13px;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:3px 9px;font-weight:600}
+  .free{border:2px solid var(--ok);background:var(--ok-soft)}
+  .badge{align-self:flex-start;font-size:12px;font-weight:800;color:#fff;background:var(--ok);border-radius:999px;padding:3px 10px}
+
+  /* NFC explainer */
+  .nfc{display:grid;gap:20px;align-items:center}
+  @media(min-width:720px){.nfc{grid-template-columns:1.1fr 1fr}}
+  .phone-demo{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px;background:var(--brand-soft);border-radius:var(--radius)}
+  .nfc-card{width:150px;height:92px;border-radius:12px;background:#111;color:#fff;padding:12px;font-size:12px;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+  .nfc-card b{display:block;font-size:14px}
+  .nfc-card .w{position:absolute;right:10px;bottom:8px;font-size:20px}
+  .phone{width:70px;height:130px;border-radius:14px;background:#fff;border:3px solid #111;display:grid;place-items:center;font-size:11px;text-align:center;padding:6px}
+  .waves{font-size:24px;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:.3;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+
+  /* TABLE */
+  .tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);font-size:15px}
+  .tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{background:#fafaf7;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl td:first-child{font-weight:700;white-space:nowrap}
+  .scroll{overflow-x:auto;border-radius:var(--radius)}
+
+  /* SCRIPT */
+  .script{display:grid;gap:12px}
+  .script .card{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+  .num{width:44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+  .script p{margin:4px 0 0}
+  .script em{display:block;margin-top:8px;font-style:normal;background:#f4f4f0;border-radius:8px;padding:10px 12px;font-size:15px}
+
+  /* FAQ */
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+  details[open]{border-color:var(--brand)}
+  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;line-height:1;color:var(--brand)}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:#333}
+
+  /* RULES */
+  .rules li{margin-bottom:8px}
+  .do{border-top:4px solid var(--ok)}
+  .dont{border-top:4px solid #e5484d}
+  ul{padding-left:20px;margin:8px 0 0}
+
+  /* GLOSSARY */
+  dl{display:grid;gap:10px;margin:0}
+  dl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  dt{font-weight:800}
+  dd{margin:2px 0 0;color:#333;font-size:15px}
+
+  footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
+  @media print{nav{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#estrella">⭐ Pack estrella</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#nfc">¿Qué es NFC?</a>
+    <a href="#quien">Qué ofrecer a quién</a>
+    <a href="#guion">Guion puerta a puerta</a>
+    <a href="#objeciones">Objeciones</a>
+    <a href="#reglas">Reglas</a>
+    <a href="#glosario">Glosario</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="tag">Guía interna · Para el equipo de ventas</span>
+    <h1>Ayudamos a los negocios de barrio a tener presencia digital, sin líos.</h1>
+    <p class="lead">Esta página es tu chuleta: qué vendemos, cómo explicarlo en palabras normales y qué decir en la puerta. <b>No hace falta saber de informática.</b> Si algo técnico te pillan, la respuesta es siempre: <i>“Eso lo vemos con mi compañero en una llamada gratis”.</i></p>
+    <div class="pill-row">
+      <span class="pill">🔌 Electricistas</span><span class="pill">🔧 Fontaneros</span><span class="pill">💇 Peluquerías</span>
+      <span class="pill">☕ Bares</span><span class="pill">🛍️ Tiendas</span><span class="pill">🚗 Talleres</span><span class="pill">🦷 Clínicas</span>
+    </div>
+  </header>
+
+  <!-- PRODUCTO ESTRELLA -->
+  <section id="estrella">
+    <div class="card star">
+      <span class="tag">⭐ Lo que más vamos a vender</span>
+      <h2>Pack “Tarjeta NFC + Web”</h2>
+      <p>Al negocio le hacemos una <b>web sencilla</b> con todo lo importante (qué hace, teléfono, WhatsApp, redes sociales, ubicación, fotos de trabajos) y le damos <b>tarjetas de visita con NFC</b>: el cliente acerca el móvil a la tarjeta y se le abre la web al momento. También llevan código QR por si el móvil no tiene NFC.</p>
+      <ol class="steps">
+        <li><b>Hablamos</b><br>Charla o videollamada gratis para ver qué necesita.</li>
+        <li><b>Hacemos la web</b><br>Con sus datos, fotos, redes y botón de WhatsApp.</li>
+        <li><b>Le aparecemos en Google</b><br>SEO local: que salga cuando buscan “electricista en [su pueblo]”.</li>
+        <li><b>Entregamos tarjetas</b><br>Personalizadas, con NFC + QR. Las reparte o las deja en mostrador.</li>
+      </ol>
+      <div class="quote">🗣️ <b>Ejemplo con un electricista:</b> “Cuando terminas un trabajo, le das esta tarjeta al cliente. Si un vecino le pregunta, solo tiene que acercar el móvil y le salen tu teléfono, tu WhatsApp y fotos de tus trabajos. <b>Te recomiendan sin que tengan que buscar tu número.</b>”</div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <h2>Todo lo que ofrecemos</h2>
+    <p class="sub">Explicado como se lo contarías a tu tío. De momento <b>no se habla de precios</b>: eso va siempre después de la llamada gratis.</p>
+
+    <div class="grid g2">
+
+      <div class="card svc free">
+        <span class="badge">GRATIS · LA PUERTA DE ENTRADA</span>
+        <div class="ico">💬</div>
+        <h3>Asesoría para digitalizar el negocio</h3>
+        <p>Una conversación o videollamada sin compromiso. Vemos cómo trabaja (papel, Excel, WhatsApp…) y le decimos qué podría mejorar.</p>
+        <div class="lbl">Qué decir</div>
+        <div class="say">“Te regalamos media hora para ver qué podrías ahorrarte en tiempo. Si no te interesa nada, no pasa nada.”</div>
+        <div class="lbl">Para quién</div>
+        <div class="for"><span>Todos</span></div>
+      </div>
+
+      <div class="card svc">
+        <div class="ico">📇</div>
+        <h3>Tarjetas personalizadas con NFC</h3>
+        <p>Tarjetas de visita con su logo y diseño. Al acercar el móvil abren su web, su WhatsApp, su Instagram o su ficha de Google para dejar reseñas.</p>
+        <div class="lbl">Qué decir</div>
+        <div class="say">“Es una tarjeta que no se pierde en el cajón: la acercas al móvil y ya tienes todo guardado.”</div>
+        <div class="lbl">Para quién</div>
+        <div class="for"><span>Autónomos</span><span>Oficios</span><span>Comerciales</span><span>Inmobiliarias</span></div>
+      </div>
+
+      <div class="card svc">
+        <div class="ico">🌐</div>
+        <h3>Web sencilla (una sola página)</h3>
+        <p>Una página bonita y rápida con lo esencial: quién es, qué hace, fotos, horario, mapa, teléfono y redes. Se ve perfecta en el móvil.</p>
+        <div class="lbl">Qué decir</div>
+        <div class="say">“Hoy la gente te busca en Google antes de llamarte. Si no apareces, llaman al de al lado.”</div>
+        <div class="lbl">Para quién</div>
+        <div class="for"><span>Cualquier negocio sin web</span><span>Webs antiguas</span></div>
+      </div>
+
+      <div class="card svc">
+        <div class="ico">🔎</div>
+        <h3>Aparecer en Google (SEO local)</h3>
+        <p>Preparamos la web y su ficha de Google Maps para que salga cuando alguien busca su servicio en su zona.</p>
+        <div class="lbl">Qué decir</div>
+        <div class="say">“Busca ‘fontanero en [pueblo]’ en tu móvil… ¿sales? Pues eso lo arreglamos.” <i>(Hazlo delante de él, funciona muy bien.)</i></div>
+        <div class="lbl">Para quién</div>
+        <div class="for"><span>Oficios</span><span>Restauración</span><span>Clínicas</span><span>Tiendas</span></div>
+      </div>
+
+      <div class="card svc">
+        <div class="ico">👥</div>
+        <h3>Plataforma web para sus clientes</h3>
+        <p>Una web donde sus clientes pueden hacer cosas: pedir cita, hacer un pedido, consultar presupuestos o ver el estado de una reparación.</p>
+        <div class="lbl">Qué decir</div>
+        <div class="say">“¿Te pasas el día contestando WhatsApps para dar citas? Que tus clientes la cojan solos.”</div>
+        <div class="lbl">Para quién</div>
+        <div class="for"><span>Peluquerías</span><span>Talleres</span><span>Clínicas</span><span>Academias</span></div>
+      </div>
+
+      <div class="card svc">
+        <div class="ico">📦</div>
+        <h3>Gestor de inventario / stock</h3>
+        <p>Un programa sencillo para saber qué tiene en el almacén, qué se ha vendido y qué hay que pedir. Adiós a la libreta y al Excel caótico.</p>
+        <div class="lbl">Qué decir</div>
+        <div class="say">“¿Sabes ahora mismo cuántas unidades te quedan de X sin ir a mirar? Con esto lo ves en el móvil.”</div>
+        <div class="lbl">Para quién</div>
+        <div class="for"><span>Tiendas</span><span>Ferreterías</span><span>Bares</span><span>Distribuidores</span></div>
+      </div>
+
+      <div class="card svc">
+        <div class="ico">🖥️</div>
+        <h3>Programa a medida en su ordenador</h3>
+        <p>Una aplicación que funciona en el ordenador del negocio, incluso sin internet: control de clientes, fichas, albaranes, inventario… lo que necesite.</p>
+        <div class="lbl">Qué decir</div>
+        <div class="say">“Si hay algo que haces a mano todos los días, seguramente se puede automatizar.”</div>
+        <div class="lbl">Para quién</div>
+        <div class="for"><span>Negocios con mucho papeleo</span><span>Talleres</span><span>Almacenes</span></div>
+      </div>
+
+      <div class="card svc">
+        <div class="ico">🎁</div>
+        <h3>Pack Tarjeta + Web con SEO</h3>
+        <p>La combinación ganadora: web sencilla + aparecer en Google + tarjetas NFC. Todo listo para que el negocio se mueva por boca a boca y por internet.</p>
+        <div class="lbl">Qué decir</div>
+        <div class="say">“Te lo dejamos todo hecho: web, Google y tarjetas. Tú solo repártelas.”</div>
+        <div class="lbl">Para quién</div>
+        <div class="for"><span>Electricistas</span><span>Fontaneros</span><span>Pintores</span><span>Reformas</span><span>Autónomos</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NFC -->
+  <section id="nfc">
+    <h2>¿Qué es eso del NFC? (para que lo expliques en 10 segundos)</h2>
+    <p class="sub">Es lo mismo que usas para pagar con el móvil en el súper.</p>
+    <div class="nfc card">
+      <div>
+        <ul class="rules">
+          <li>La tarjeta lleva un <b>chip pequeñito</b> dentro. No necesita pilas ni batería.</li>
+          <li>Acercas el móvil y se abre un enlace: la web, el WhatsApp, Instagram, Google Maps…</li>
+          <li>Funciona en casi todos los móviles actuales (iPhone y Android).</li>
+          <li>Si algún móvil no lo tiene activado, la tarjeta lleva también un <b>QR</b> que se escanea con la cámara.</li>
+          <li>Si el negocio cambia de teléfono o de web, <b>no hay que imprimir tarjetas nuevas</b>: lo cambiamos nosotros desde aquí.</li>
+        </ul>
+        <div class="say" style="margin-top:14px">💡 <b>Truco de venta:</b> lleva siempre una tarjeta de demo encima. Que el cliente la acerque a su propio móvil. Cuando lo ve funcionar, se vende sola.</div>
+      </div>
+      <div class="phone-demo" aria-hidden="true">
+        <div class="nfc-card"><b>Electricidad Pepe</b>Instalaciones y averías<span class="w">)))</span></div>
+        <div class="waves">📶</div>
+        <div class="phone">🌐<br>Se abre su web</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIEN -->
+  <section id="quien">
+    <h2>Qué ofrecer a cada tipo de negocio</h2>
+    <p class="sub">Empieza por lo de la columna “Primero”. Lo demás, si ves interés.</p>
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Negocio</th><th>Primero</th><th>Si hay interés</th><th>Gancho</th></tr></thead>
+      <tbody>
+        <tr><td>🔌 Electricista / fontanero / pintor</td><td>Pack Tarjeta + Web</td><td>SEO local</td><td>“Que te recomienden con solo acercar el móvil.”</td></tr>
+        <tr><td>💇 Peluquería / estética</td><td>Web + tarjetas</td><td>Plataforma de citas</td><td>“Deja de dar citas por WhatsApp a las 11 de la noche.”</td></tr>
+        <tr><td>☕ Bar / restaurante</td><td>Web con carta + Google Maps</td><td>Tarjetas NFC para reseñas en mesa</td><td>“Más reseñas en Google = más gente que entra.”</td></tr>
+        <tr><td>🛍️ Tienda / ferretería</td><td>Web + Google</td><td>Gestor de inventario</td><td>“Sabe qué te queda sin ir al almacén.”</td></tr>
+        <tr><td>🚗 Taller mecánico</td><td>Web + tarjetas</td><td>Plataforma: estado de la reparación</td><td>“Que el cliente vea si su coche está listo sin llamarte.”</td></tr>
+        <tr><td>🦷 Clínica / fisio</td><td>Web + SEO</td><td>Plataforma de citas</td><td>“Que te encuentren los pacientes nuevos de la zona.”</td></tr>
+        <tr><td>🏠 Inmobiliaria / comercial</td><td>Tarjetas NFC</td><td>Web</td><td>“Una tarjeta que la gente no tira.”</td></tr>
+        <tr><td>📋 Negocio con mucho papel</td><td>Asesoría gratis</td><td>Programa a medida</td><td>“Si lo haces a mano cada día, se puede automatizar.”</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- GUION -->
+  <section id="guion">
+    <h2>Guion puerta a puerta</h2>
+    <p class="sub">El objetivo de la visita <b>no es vender</b>: es conseguir la llamada o videollamada gratis.</p>
+    <div class="script">
+      <div class="card"><div class="num">1</div><div><h3>Saluda y preséntate (10 seg)</h3><p>Corto, cercano, sin parecer comercial de compañía telefónica.</p><em>“Hola, buenas, soy [nombre]. Somos dos chavales de la zona que ayudamos a negocios como el tuyo con el tema de internet. ¿Tienes un minuto?”</em></div></div>
+      <div class="card"><div class="num">2</div><div><h3>Pregunta, no vendas</h3><p>Que hable él. Busca el problema.</p><em>“¿Cómo te llegan los clientes nuevos? ¿Tienes web o algo donde te encuentren?”<br>“¿Las citas / pedidos cómo los llevas?”</em></div></div>
+      <div class="card"><div class="num">3</div><div><h3>Enséñalo (la tarjeta demo)</h3><p>Saca la tarjeta NFC, que la acerque a su móvil. Si tiene sentido, busca su negocio en Google delante de él.</p><em>“Mira, acerca tu móvil aquí… ¿Ves? Esto te lo hacemos con tu web, tu WhatsApp y tus redes.”</em></div></div>
+      <div class="card"><div class="num">4</div><div><h3>Ofrece la llamada gratis</h3><p>Este es el cierre. Sin presión.</p><em>“Mi compañero es el informático. Te hace una videollamada o se pasa 20-30 minutos, gratis, y te dice qué te vendría bien. ¿Qué día te viene mejor?”</em></div></div>
+      <div class="card"><div class="num">5</div><div><h3>Apunta y despídete</h3><p>Nombre, negocio, teléfono, qué le interesó y día/hora. Deja una tarjeta nuestra.</p><em>“Perfecto, te escribimos por WhatsApp para confirmar. ¡Gracias por tu tiempo!”</em></div></div>
+    </div>
+  </section>
+
+  <!-- OBJECIONES -->
+  <section id="objeciones">
+    <h2>Lo que te van a decir (y qué contestar)</h2>
+    <p class="sub">Pulsa en cada una.</p>
+    <details><summary>“¿Y cuánto cuesta?”</summary><p>“Depende mucho de lo que necesites; no es lo mismo una tarjeta que un programa. Por eso primero hacemos la llamada gratis, vemos lo tuyo y te pasamos un presupuesto cerrado, sin compromiso.”</p></details>
+    <details><summary>“Yo ya tengo Instagram / Facebook.”</summary><p>“Genial, y lo vamos a aprovechar: lo conectamos con tu web y tus tarjetas. Pero en Google te buscan los que no te siguen todavía, y ahí las redes no salen bien.”</p></details>
+    <details><summary>“No me hace falta, trabajo por boca a boca.”</summary><p>“Precisamente para eso son las tarjetas: hacen que el boca a boca funcione mejor. Tu cliente te recomienda y el vecino ya tiene tu contacto en el móvil en un segundo.”</p></details>
+    <details><summary>“Ya me llamó otra empresa de webs.”</summary><p>“Normal, hay muchas. Nosotros somos de aquí, te atendemos en persona y no te atamos con contratos raros. Y la primera charla es gratis, compara si quieres.”</p></details>
+    <details><summary>“No tengo tiempo ahora.”</summary><p>“Sin problema. ¿Te dejo la tarjeta y te escribo por WhatsApp para buscar un hueco de 20 minutos otro día?”</p></details>
+    <details><summary>“Es que yo con la tecnología no me apaño.”</summary><p>“Por eso estamos nosotros. Te lo dejamos todo hecho y si hay que cambiar algo, nos llamas y lo cambiamos.”</p></details>
+    <details><summary>Te preguntan algo técnico que no sabes</summary><p>Nunca te inventes nada. “Buena pregunta, eso lo lleva mi compañero; te lo apunto y en la llamada te lo explica bien.” Apúntalo y pásamelo.</p></details>
+  </section>
+
+  <!-- REGLAS -->
+  <section id="reglas">
+    <h2>Reglas de oro</h2>
+    <div class="grid g2">
+      <div class="card do"><h3>✅ Sí</h3>
+        <ul class="rules">
+          <li>Lleva siempre la tarjeta NFC de demo y el móvil cargado.</li>
+          <li>Ve a horas tranquilas (evita la hora de comer en bares o la apertura en tiendas).</li>
+          <li>Busca su negocio en Google <b>antes</b> de entrar: sabrás si tiene web o reseñas.</li>
+          <li>Apunta todo después de cada visita (aunque digan que no).</li>
+          <li>Objetivo de cada visita: <b>una cita para la llamada gratis</b>.</li>
+        </ul>
+      </div>
+      <div class="card dont"><h3>❌ No</h3>
+        <ul class="rules">
+          <li>No des precios ni “aproximados”. Nunca.</li>
+          <li>No prometas cosas técnicas ni plazos.</li>
+          <li>No critiques su web actual ni a otra empresa.</li>
+          <li>No insistas si dicen que no dos veces: deja la tarjeta y a por el siguiente.</li>
+          <li>No uses palabras técnicas (hosting, dominio, SEO…) si no te las piden.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>📝 Qué apuntar de cada visita</h3>
+      <ul>
+        <li>Nombre del negocio, dirección y tipo (electricista, bar…)</li>
+        <li>Persona de contacto y teléfono / WhatsApp</li>
+        <li>¿Tiene web? ¿Sale en Google? ¿Tiene redes?</li>
+        <li>Qué le ha interesado y qué problema tiene</li>
+        <li>Resultado: cita / volver otro día / no interesado</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GLOSARIO -->
+  <section id="glosario">
+    <h2>Mini-diccionario</h2>
+    <p class="sub">Por si te sueltan alguna palabra rara.</p>
+    <dl class="grid g2">
+      <div><dt>Web estática / single page</dt><dd>Una web de una sola página con la información básica. Rápida, barata de mantener y segura.</dd></div>
+      <div><dt>SEO</dt><dd>Hacer que tu web salga en Google cuando alguien busca lo que haces.</dd></div>
+      <div><dt>SEO local</dt><dd>Lo mismo, pero en tu zona: “electricista en Getafe”. Incluye la ficha de Google Maps.</dd></div>
+      <div><dt>Dominio</dt><dd>El nombre de la web, tipo <i>electricidadpepe.es</i>.</dd></div>
+      <div><dt>Hosting</dt><dd>El “sitio” en internet donde vive la web. Lo gestionamos nosotros.</dd></div>
+      <div><dt>NFC</dt><dd>El chip que permite que al acercar el móvil pase algo (como pagar con el móvil).</dd></div>
+      <div><dt>QR</dt><dd>El cuadradito de puntos que se escanea con la cámara del móvil.</dd></div>
+      <div><dt>Ficha de Google (Google Business)</dt><dd>El recuadro que sale en Google Maps con horario, fotos y reseñas del negocio.</dd></div>
+      <div><dt>Plataforma / app web</dt><dd>Una web donde los clientes pueden hacer cosas: pedir cita, ver pedidos, etc.</dd></div>
+      <div><dt>Inventario</dt><dd>Control de lo que hay en el almacén: entradas, salidas y lo que falta.</dd></div>
+    </dl>
+  </section>
+
+</div>
+
+<footer>
+  Documento interno · Uso exclusivo del equipo · Dudas técnicas → pregúntale a tu compañero 😉
+</footer>
+
+</body>
+</html>
