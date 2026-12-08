@@ -1,6 +1,6 @@
 /* reforzan2 · service worker: la web se abre aunque no haya cobertura.
    Al cambiar archivos de la web, sube la versión para renovar la caché. */
-const VERSION = 'r2-v2';
+const VERSION = 'r2-v3';
 const CORE = [
   './',
   'index.html',
