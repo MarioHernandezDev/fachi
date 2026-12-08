@@ -1,10 +1,12 @@
-# fachi
+# reforzan2
 
 Landing estática para enseñar a negocios pequeños lo que ofrecemos: webs sencillas, tarjetas NFC, SEO local y programas a medida.
 
 - `index.html`: landing para clientes, con animaciones GSAP y pensada primero para móvil.
 - `vendedor.html`: guía interna para el equipo de ventas (guion, objeciones y reglas). No enlazarla desde la web pública.
-- `assets/`: CSS, JS (GSAP + ScrollTrigger en local) y fuentes autoalojadas (Anybody y Familjen Grotesk).
+- `assets/`: CSS, JS (GSAP + ScrollTrigger en local), fuentes autoalojadas (Aenigma LDR y Familjen Grotesk) e iconos del logo.
+
+**Aviso de licencia:** Aenigma LDR es "free for personal use" y prohíbe alterarla. Antes de publicar la web hay que conseguir licencia comercial del autor (ver `assets/fonts/aenigma-ldr-LICENCIA.txt`).
 
 ## Verla en local
 

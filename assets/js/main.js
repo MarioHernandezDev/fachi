@@ -75,10 +75,25 @@
   /* ---------- barra: se esconde al bajar ---------- */
   const bar = $('.bar');
   ScrollTrigger.create({
+    start: 40,
+    end: 'max',
+    onToggle: (s) => bar.classList.toggle('solid', s.isActive),
+  });
+  ScrollTrigger.create({
     start: 120,
     end: 'max',
     onUpdate: (s) => gsap.to(bar, { yPercent: s.direction > 0 ? -110 : 0, duration: 0.5, ease: 'power3.out', overwrite: true }),
   });
+
+  /* ---------- LOGO: el rectángulo crece y el círculo cae encima ---------- */
+  const logoIn = (svg, d = 1) => {
+    const tl = gsap.timeline();
+    tl.from($('.lg-r', svg), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.9 * d, ease: 'expo.out' })
+      .from($('.lg-c', svg), { y: -520, duration: 1.1 * d, ease: 'bounce.out' }, 0.15 * d);
+    const sh = $('.lg-s', svg);
+    if (sh) tl.from(sh, { opacity: 0, scale: 0.4, transformOrigin: '50% 50%', duration: 1 * d, ease: 'power2.out' }, 0.55 * d);
+    return tl;
+  };
 
   /* ---------- HERO ---------- */
   const heroLines = $$('.hero-title .line');
@@ -88,11 +103,12 @@
   const intro = () => {
     gsap.set(['.hero-title', '.hero-foot', '.hero-card'], { autoAlpha: 1 });
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from(heroChars, { yPercent: 118, '--wd': 150, duration: 1.4, stagger: 0.028 })
+    tl.from(heroChars, { yPercent: 118, rotation: 10, duration: 1.4, stagger: 0.028 })
       .to(scribble, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, '-=0.7')
       .from('.hero-card', { xPercent: 70, yPercent: -20, rotation: 50, duration: 1.6 }, 0.35)
       .from('.hero-foot > *', { y: 30, autoAlpha: 0, duration: 1, stagger: 0.12 }, '-=1.1')
-      .from('.bar > *', { yPercent: -120, autoAlpha: 0, duration: 1, stagger: 0.08 }, '-=1');
+      .from('.bar > *', { yPercent: -120, autoAlpha: 0, duration: 1, stagger: 0.08 }, '-=1')
+      .add(logoIn($('.brand-mark .logo'), 0.8), '-=0.9');
 
     gsap.to('.mini-card', { y: -14, rotation: -3, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     gsap.to('.scroll-cue svg', { y: 6, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
@@ -196,8 +212,8 @@
 
   /* ---------- SERVICIOS ---------- */
   gsap.fromTo('[data-stretch]',
-    { '--wd': 150 },
-    { '--wd': 62, ease: 'none', scrollTrigger: { trigger: '[data-stretch]', start: 'top 95%', end: 'top 35%', scrub: true } });
+    { clipPath: 'inset(0% 100% 0% 0%)', x: -30 },
+    { clipPath: 'inset(0% 0% 0% 0%)', x: 0, ease: 'none', scrollTrigger: { trigger: '[data-stretch]', start: 'top 92%', end: 'top 45%', scrub: true } });
 
   $$('.svc').forEach((el) => {
     const draw = prepDraw($('.ico', el));
@@ -277,14 +293,14 @@
 
   $$('.panel:not(.panel-intro)').forEach((panel) => {
     const st = { trigger: panel, containerAnimation: horiz, start: 'left 95%', end: 'left 25%', scrub: true };
-    gsap.fromTo($('.verb', panel), { '--wd': 150, xPercent: 18 }, { '--wd': 60, xPercent: 0, ease: 'none', scrollTrigger: st });
+    gsap.fromTo($('.verb', panel), { letterSpacing: '0.35em', xPercent: 18 }, { letterSpacing: '0.01em', xPercent: 0, ease: 'none', scrollTrigger: st });
     gsap.from($('p', panel), { opacity: 0, y: 30, ease: 'none', scrollTrigger: { ...st, start: 'left 70%', end: 'left 30%' } });
   });
 
   /* ---------- CTA ---------- */
   const ctaChars = $$('.cta-title .line').flatMap((l) => chars.get(l));
   gsap.timeline({ scrollTrigger: { trigger: '.cta', start: 'top 70%' } })
-    .from(ctaChars, { yPercent: 118, '--wd': 150, duration: 1.3, stagger: 0.03, ease: 'expo.out' })
+    .from(ctaChars, { yPercent: 118, rotation: 10, duration: 1.3, stagger: 0.03, ease: 'expo.out' })
     .from('.cta-copy', { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out' }, '-=0.9')
     .from('.btn', { y: 30, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, '-=0.7');
 
@@ -302,7 +318,13 @@
   }
 
   /* ---------- FOOTER ---------- */
-  gsap.fromTo('.foot-mark',
-    { '--wd': 150, yPercent: 30 },
-    { '--wd': 50, yPercent: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.foot', start: 'top 80%', toggleActions: 'play none none reverse' } });
+  const footLogo = logoIn($('.logo-big'), 1.2).pause();
+  const footMark = gsap.fromTo('.foot-mark',
+    { letterSpacing: '0.3em', opacity: 0 },
+    { letterSpacing: '0.01em', opacity: 1, duration: 1.6, ease: 'expo.out', paused: true });
+  ScrollTrigger.create({
+    trigger: '.foot',
+    start: 'top 75%',
+    onEnter: () => { footLogo.restart(); footMark.restart(); },
+  });
 })();
