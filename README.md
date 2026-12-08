@@ -1,15 +1,13 @@
 # reforzan2
 
-Landing estática (y app instalable) de reforzan2: webs, programas de inventario, automatización y consultoría de datos para negocios de Granada.
+Web de reforzan2: webs, programas de inventario, automatización y consultoría de datos para negocios de Granada.
 
-- `index.html`: landing para clientes, con animaciones GSAP y pensada primero para móvil.
-- `vendedor.html`: guía interna para el equipo de ventas (guion, objeciones y reglas). No enlazarla desde la web pública.
-- `manifest.webmanifest` y `sw.js`: app instalable (PWA) que funciona sin conexión. Al cambiar la web, subir `VERSION` en `sw.js`.
-- `sitemap.xml`, `robots.txt` y `llms.txt`: para Google Search Console y buscadores con IA.
-- `PUBLICAR.md`: lo que falta antes de publicar.
-- `assets/`: CSS, JS (GSAP + ScrollTrigger en local), fuentes autoalojadas (Aenigma LDR y Familjen Grotesk) e iconos del logo.
+Web estática, sin frameworks ni proceso de build:
 
-**Aviso de licencia:** Aenigma LDR es "free for personal use" y prohíbe alterarla. Antes de publicar la web hay que conseguir licencia comercial del autor (ver `assets/fonts/aenigma-ldr-LICENCIA.txt`).
+- `index.html`: la página, pensada primero para móvil.
+- `assets/css/main.css` y `assets/js/main.js`: estilos y animaciones con [GSAP](https://gsap.com/) + ScrollTrigger (incluidos en `assets/js`).
+- `manifest.webmanifest` y `sw.js`: app instalable (PWA) que funciona sin conexión. Al cambiar la web, sube `VERSION` en `sw.js`.
+- `sitemap.xml`, `robots.txt` y `llms.txt`: para buscadores.
 
 ## Verla en local
 
@@ -17,8 +15,11 @@ Landing estática (y app instalable) de reforzan2: webs, programas de inventario
 python3 -m http.server 5173
 ```
 
-Abrir http://localhost:5173. Abriendo `index.html` con doble clic los scripts no cargan.
+Abre http://localhost:5173. Abriendo `index.html` con doble clic los scripts no cargan.
 
-## Pendiente
+## Licencias
 
-- Poner el número real en los botones de WhatsApp y Llamar (buscar `TODO` en `index.html`).
+- Código y contenido: © reforzan2. Todos los derechos reservados.
+- Aenigma LDR: © Luigi Della Rosa (ver `assets/fonts/aenigma-ldr-LICENCIA.txt`).
+- Familjen Grotesk: SIL Open Font License.
+- GSAP: licencia estándar de GreenSock.
