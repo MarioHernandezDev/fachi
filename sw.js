@@ -1,14 +1,14 @@
 /* reforzan2 · service worker: la web se abre aunque no haya cobertura.
-   Al cambiar archivos de la web, sube la versión para renovar la caché. */
-const VERSION = 'r2-v3';
+   Al cambiar la web: sube VERSION aquí y el ?v= de main.css y main.js en index.html. */
+const VERSION = 'r2-v4';
 const CORE = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'assets/css/main.css',
+  'assets/css/main.css?v=4',
   'assets/js/gsap.min.js',
   'assets/js/ScrollTrigger.min.js',
-  'assets/js/main.js',
+  'assets/js/main.js?v=4',
   'assets/fonts/aenigma-ldr.ttf',
   'assets/fonts/familjen.woff2',
   'assets/img/favicon.svg',
@@ -19,7 +19,12 @@ const CORE = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  /* cache: 'reload' para no copiar archivos viejos de la caché del navegador */
+  e.waitUntil(
+    caches.open(VERSION)
+      .then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {
@@ -47,14 +52,14 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  /* HTML, CSS y JS: primero red (siempre lo último), caché si no hay conexión */
+  /* HTML, CSS y JS: siempre pregunta al servidor (sin caché del navegador); si no hay red, lo guardado */
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         const copy = res.clone();
         caches.open(VERSION).then((c) => c.put(req, copy));
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('index.html')))
+      .catch(() => caches.match(req).then((hit) => hit || caches.match('index.html')))
   );
 });
