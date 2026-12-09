@@ -41,6 +41,7 @@
       "logo": "https://mariohernandezdev.github.io/fachi/assets/img/icon-512.png",
       "image": "https://mariohernandezdev.github.io/fachi/assets/img/og.png",
       "description": "Webs, programas de inventario para PC o tablet, automatización de procesos y consultoría de datos para pequeños negocios de Granada. Visitamos el local y la primera charla es gratis.",
+      "telephone": "+34 603 36 79 37",
       "address": { "@type": "PostalAddress", "addressLocality": "Granada", "addressRegion": "Granada", "addressCountry": "ES" },
       "areaServed": [
         { "@type": "City", "name": "Granada" },
@@ -136,7 +137,7 @@
 </script>
 <link rel="preload" href="assets/fonts/aenigma-ldr.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=5">
+<link rel="stylesheet" href="assets/css/main.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -463,10 +464,8 @@
     </h2>
     <p class="cta-copy">Vamos a tu local en Granada y alrededores, o hablamos por videollamada. Te escuchamos, miramos cómo trabajas y te decimos qué te vendría bien. Sin letra pequeña.</p>
     <div class="cta-btns">
-      <!-- TODO: poner el número real: https://wa.me/34XXXXXXXXX -->
-      <a class="btn btn-main" href="#" data-magnet><span>Escríbenos por WhatsApp</span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <!-- TODO: poner el número real: tel:+34XXXXXXXXX -->
-      <a class="btn btn-dark" href="#" data-magnet><span>Llámanos</span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></a>
+      <a class="btn btn-main" href="https://wa.me/34603367937?text=Hola%2C%20vengo%20de%20vuestra%20web%20y%20me%20gustar%C3%ADa%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-magnet><span>Escríbenos por WhatsApp</span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="btn btn-dark" href="tel:+34603367937" data-magnet><span>Llámanos</span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></a>
     </div>
   </section>
 
@@ -488,9 +487,21 @@
   </div>
 </footer>
 
+<!-- Botón fijo para escribirnos (abajo a la izquierda) -->
+<a class="mensaje" href="https://wa.me/34603367937?text=Hola%2C%20vengo%20de%20vuestra%20web%20y%20me%20gustar%C3%ADa%20saber%20m%C3%A1s." target="_blank" rel="noopener" aria-label="Mandar un mensaje por WhatsApp al 603 36 79 37">
+  <span class="mensaje-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+  <span class="mensaje-txt">Mandar un mensaje</span>
+</a>
+
 <script src="assets/js/gsap.min.js" defer></script>
 <script src="assets/js/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/main.js?v=5" defer></script>
+<script>
+/* El botón de mensaje se aparta mientras se ven los otros botones de contacto, para no taparlos */
+(()=>{const b=document.querySelector('.mensaje');if(!b||!('IntersectionObserver' in window))return
+const vistos=new Set(),io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?vistos.add(e.target):vistos.delete(e.target);b.classList.toggle('oculto',vistos.size>0)})
+document.querySelectorAll('.hero-cta,.cta-btns').forEach(el=>io.observe(el))})()
+</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
 </body>
 </html>

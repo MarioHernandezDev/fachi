@@ -429,3 +429,17 @@ body::after{
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
 }
+
+/* ── Botón fijo "Mandar un mensaje" (WhatsApp), abajo a la izquierda ── */
+.mensaje{position:fixed;z-index:90;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));
+  display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;
+  background:var(--teal);color:var(--white);text-decoration:none;font-weight:600;font-size:15px;line-height:1;
+  box-shadow:0 10px 28px rgba(1,95,108,.35),0 2px 6px rgba(0,0,0,.12);
+  transition:transform .25s var(--ease),background .2s}
+.mensaje:hover,.mensaje:focus-visible{background:var(--teal-dark);transform:translateY(-2px)}
+.mensaje:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.mensaje-ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--white);color:var(--teal)}
+.mensaje-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mensaje{transition:transform .25s var(--ease),background .2s,opacity .25s}
+.mensaje.oculto{opacity:0;transform:translateY(16px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.mensaje{transition:none}}

@@ -1,6 +1,6 @@
 /* reforzan2 · service worker: la web se abre aunque no haya cobertura.
    Al cambiar la web: sube VERSION aquí y el ?v= de main.css y main.js en index.html. */
-const VERSION = 'r2-v6';
+const VERSION = 'r2-v7';
 const CORE = [
   './',
   'index.html',
@@ -11,7 +11,7 @@ const CORE = [
   'pepe/img/cocina.webp',
   'pepe/img/cargador.webp',
   'pepe/img/local.webp',
-  'assets/css/main.css?v=5',
+  'assets/css/main.css?v=6',
   'assets/js/gsap.min.js',
   'assets/js/ScrollTrigger.min.js',
   'assets/js/main.js?v=5',
